@@ -2,7 +2,12 @@ import logo from './logo.svg';
 import './App.css';
 
 function App() {
-  const name = 'Mike'
+
+  const handleName = () => {
+    const names = ['Bob', 'Kevin', 'Mike']
+    const randomInt = Math.floor(Math.random() * 3)
+    return names[randomInt]
+  }
 
   return (
     <div className="App">
@@ -19,7 +24,7 @@ function App() {
         >
           Learn React
         </a>
-        <p>{name}</p>
+        <p>{handleName()}</p>
       </header>
     </div>
   );
