@@ -1,32 +1,67 @@
 import React, { useState } from "react";
+import { FaTrashAlt } from "react-icons/fa";
 
 const Content = () => {
-  const [name, setName] = useState("Mike");
+  const [items, setItems] = useState([
+    {
+      id: 1,
+      checked: true,
+      item: "One half pound bag of Cocoa Covered Almonds Unsalted",
+    },
+    {
+      id: 2,
+      checked: false,
+      item: "Item 2",
+    },
+    {
+      id: 3,
+      checked: false,
+      item: "Item 3",
+    },
+  ]);
 
-  const handleName = () => {
-    const names = ["Bob", "Kevin", "Mike"];
-    const randomInt = Math.floor(Math.random() * 3);
-    setName(names[randomInt]);
+  const handleCheck = (id) => {
+    const newItems = items.map((item) =>
+      item.id === id ? { ...item, checked: !item.checked } : item
+    );
+    setItems(newItems);
+    localStorage.setItem("shoppingList", JSON.stringify(newItems));
   };
 
-  const handleClick = () => {
-    console.log("you clicked");
-  };
-
-  const handleClick2 = (name) => {
-    console.log(`${name} was clicked`);
-  };
-
-  const handleClick3 = (event) => {
-    console.log(event);
+  const handleDelete = (id) => {
+    const newItems = items.filter((item) => item.id != id);
+    setItems(newItems);
+    localStorage.setItem("shoppingList", JSON.stringify(newItems));
   };
 
   return (
     <main>
-      <p>Hello {name}!</p>
-      <button onClick={handleName}>Change name</button>
-      <button onClick={() => handleClick2("Mike")}>Click It</button>
-      <button onClick={(e) => handleClick3(e)}>Click It</button>
+      {items.length ? (
+        <ul>
+          {items.map((item) => (
+            <li className="item" key={item.id}>
+              <input
+                type="checkbox"
+                checked={item.checked}
+                onChange={() => handleCheck(item.id)}
+              />
+              <label
+                style={{ textDecoration: item.checked ? "line-through" : null }}
+                onDoubleClick={() => handleCheck(item.id)}
+              >
+                {item.item}
+              </label>
+              <FaTrashAlt
+                role="button"
+                onClick={() => handleDelete(item.id)}
+                tabIndex={0}
+              ></FaTrashAlt>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p style={{ marginTop: "2rem" }}>Your list is empty</p>
+      )}
     </main>
   );
 };
