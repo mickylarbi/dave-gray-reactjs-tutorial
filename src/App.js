@@ -2,6 +2,8 @@ import logo from './logo.svg';
 import './App.css';
 
 function App() {
+  const name = 'Mike'
+
   return (
     <div className="App">
       <header className="App-header">
@@ -17,7 +19,7 @@ function App() {
         >
           Learn React
         </a>
-        <p>Mike</p>
+        <p>{name}</p>
       </header>
     </div>
   );
