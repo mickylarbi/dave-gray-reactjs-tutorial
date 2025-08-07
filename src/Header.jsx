@@ -1,9 +1,10 @@
 import React from "react";
 
 const Header = () => {
+  const headerStyle = { backgroundColor: "royalblue", color: "white" };
 
   return (
-    <header style={{ backgroundColor: "royalblue", color: "white" }}>
+    <header style={headerStyle}>
       <h1>Groceries List</h1>
     </header>
   );
