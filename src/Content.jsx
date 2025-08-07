@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 
 const Content = () => {
+  const [name, setName] = useState("Mike");
+
   const handleName = () => {
     const names = ["Bob", "Kevin", "Mike"];
     const randomInt = Math.floor(Math.random() * 3);
-    return names[randomInt];
+    setName(names[randomInt]);
   };
 
   const handleClick = () => {
@@ -21,8 +23,8 @@ const Content = () => {
 
   return (
     <main>
-      <p>Hello {handleName()}!</p>
-      <button onClick={handleClick}>Click It</button>
+      <p>Hello {name}!</p>
+      <button onClick={handleName}>Change name</button>
       <button onClick={() => handleClick2("Mike")}>Click It</button>
       <button onClick={(e) => handleClick3(e)}>Click It</button>
     </main>
