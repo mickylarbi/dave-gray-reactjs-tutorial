@@ -11,11 +11,15 @@ const Content = () => {
     console.log("you clicked");
   };
 
-  
+  const handleClick2 = (name) => {
+    console.log(`${name} was clicked`);
+  };
+
   return (
     <main>
       <p>Hello {handleName()}!</p>
       <button onClick={handleClick}>Click It</button>
+      <button onClick={() => handleClick2("Mike")}>Click It</button>
     </main>
   );
 };
