@@ -6,9 +6,16 @@ const Content = () => {
     const randomInt = Math.floor(Math.random() * 3);
     return names[randomInt];
   };
+
+  const handleClick = () => {
+    console.log("you clicked");
+  };
+
+  
   return (
     <main>
       <p>Hello {handleName()}!</p>
+      <button onClick={handleClick}>Click It</button>
     </main>
   );
 };
