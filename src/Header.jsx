@@ -1,13 +1,17 @@
 import React from "react";
 
-const Header = () => {
+const Header = (props) => {
   const headerStyle = { backgroundColor: "royalblue", color: "white" };
 
   return (
     <header style={headerStyle}>
-      <h1>Groceries List</h1>
+      <h1>{props.title}</h1>
     </header>
   );
+};
+
+Header.defaultProps = {
+  title: "Default title",
 };
 
 export default Header;

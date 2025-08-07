@@ -1,11 +1,11 @@
 import React from "react";
 
-const Footer = () => {
-  const today = new Date();
-
+const Footer = (props) => {
   return (
     <footer>
-      <p>Copyright &copy; {today.getFullYear()}</p>
+      <p>
+        {props.length} list item{props.length === 1 ? "" : "s"}
+      </p>
     </footer>
   );
 };
