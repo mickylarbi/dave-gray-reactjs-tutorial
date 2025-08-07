@@ -1,11 +1,12 @@
-import React from 'react'
+import React from "react";
 
 const Header = () => {
-  return (
-   <header>
-    <h1>Groceries List</h1>
-   </header>
-  )
-}
 
-export default Header
+  return (
+    <header style={{ backgroundColor: "royalblue", color: "white" }}>
+      <h1>Groceries List</h1>
+    </header>
+  );
+};
+
+export default Header;
