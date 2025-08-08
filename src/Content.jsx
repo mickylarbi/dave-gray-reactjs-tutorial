@@ -5,14 +5,12 @@ const Content = (props) => {
     const newItems = props.items.map((item) =>
       item.id === id ? { ...item, checked: !item.checked } : item
     );
-    props.setItems(newItems);
-    localStorage.setItem("shoppingList", JSON.stringify(newItems));
+    props.setAndSaveItems(newItems);
   };
 
   const handleDelete = (id) => {
     const newItems = props.items.filter((item) => item.id !== id);
-    props.setItems(newItems);
-    localStorage.setItem("shoppingList", JSON.stringify(newItems));
+    props.setAndSaveItems(newItems);
   };
 
   return (
