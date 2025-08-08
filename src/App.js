@@ -1,23 +1,22 @@
 import { useState } from "react";
+import Square from "./Square";
+import Input from "./Input";
 
 
 function App() {
-  const [color, setColor] = useState(undefined)
+  const [colorValue, setColorValue] = useState()
+  const [hexValue, setHexValue] = useState('')
+  const [isDarkText, setIsDarkText] = useState(true)
 
-  const handleOnChanged = (text) => {
-    setColor(text.trim().toLowerCase() ?? undefined)
-  }
 
   return (
     <div className="App">
-      <main >
-        <div className="color-square" style={{ backgroundColor: color }}>
-          {color ?? 'Empty value'}
-        </div>
-        <input type="text" placeholder="Add color name" onChange={(e) => handleOnChanged(e.target.value)} />
-      </main>
+      <Square colorValue={colorValue} hexValue={hexValue} isDarkText={isDarkText} />
+      <Input colorValue={colorValue} setColorValue={setColorValue} setHexValue={setHexValue}
+        isDarkText={isDarkText} setIsDarkText={setIsDarkText} />
     </div>
   );
 }
+
 
 export default App;
