@@ -1,14 +1,12 @@
-import { Route, Switch, useHistory } from "react-router-dom";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import About from "./About";
-import Footer from "./Footer";
-import Header from "./Header";
 import Home from "./Home";
 import Missing from "./Missing";
-import Nav from "./Nav";
 import NewPost from "./NewPost";
 import PostPage from "./PostPage";
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
+import Layout from "./Layout";
 
 
 function App() {
@@ -43,7 +41,7 @@ function App() {
   const [postTitle, setPostTitle] = useState('')
   const [postBody, setPostBody] = useState('')
 
-  const history = useHistory()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const filteredResults = posts.filter(post =>
@@ -65,39 +63,35 @@ function App() {
     setPosts(allPosts)
     setPostTitle('')
     setPostBody('')
-    history.push('/')
+    navigate('/')
   }
 
   const handleDelete = (id) => {
     const postsList = posts.filter(post => post.id !== id)
     setPosts(postsList)
-    history.push('/')
+    navigate('/')
   }
 
   return (
     <div className="App">
-      <Header title='React JS Blog' />
-      <Nav search={search} setSearch={setSearch} />
-      <Switch>
-        <Route exact path='/'>
-          <Home posts={searchResult || posts} />
+      <Routes>
+        <Route path='/' element={<Layout search={search} setSearch={setSearch} />}>
+          <Route index element={<Home posts={searchResult || posts} />} />
+
+          <Route path="post">
+            <Route index element={<NewPost
+              handleSubmit={handleSubmit}
+              postTitle={postTitle}
+              setPostTitle={setPostTitle}
+              postBody={postBody}
+              setPostBody={setPostBody}
+            />} />
+            <Route path=':id' element={<PostPage posts={posts} handleDelete={handleDelete} />} />
+          </Route>
+          <Route path='about' element={<About />} />
+          <Route path='*' element={<Missing />} />
         </Route>
-        <Route exact path='/post'>
-          <NewPost
-            handleSubmit={handleSubmit}
-            postTitle={postTitle}
-            setPostTitle={setPostTitle}
-            postBody={postBody}
-            setPostBody={setPostBody}
-          />
-        </Route>
-        <Route path='/post/:id'>
-          <PostPage posts={posts} handleDelete={handleDelete} />
-        </Route>
-        <Route path='/about' component={About} />
-        <Route path='*' component={Missing} />
-      </Switch>
-      <Footer />
+      </Routes>
     </div>
   );
 }
