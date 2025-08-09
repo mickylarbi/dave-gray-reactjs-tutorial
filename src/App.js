@@ -6,22 +6,36 @@ import AddItem from './AddItem';
 import SearchItem from './SearchItem';
 
 function App() {
+  const API_URL = 'http://localhost:3500/items'
 
-  const [items, setItems] = useState(JSON.parse(localStorage.getItem('shoppingList')));
+  const [items, setItems] = useState([]);
   const [search, setSearch] = useState("");
+  const [fetchError, setFetchError] = useState(null)
+  const [isLoading, setIsLoading] = useState(true)
 
-  // useEffect(()=>{}) // runs at every render
-  // useEffect(()=>{}, []) // runs at load time
-  // useEffect(()=>{}, [items]) // runs when items changes state
-
-  // useEffect(() => {
-  //   const items = JSON.parse(localStorage.getItem('shoppingList'))
-  //   setItems(items)
-  // }, [])
 
   useEffect(() => {
-    localStorage.setItem("shoppingList", JSON.stringify(items));
-  }, [items])
+    const fetchItems = async () => {
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error('Did not receive expected data')
+        const listItems = await response.json()
+        console.log(listItems)
+        setItems(listItems)
+        setFetchError(null)
+      } catch (error) {
+        setFetchError(error.message)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    setTimeout(fetchItems, 2000);
+
+  }, [])
+
+  // useEffect(() => {
+  //   localStorage.setItem("shoppingList", JSON.stringify(items));
+  // }, [items])
 
 
   return (
@@ -32,10 +46,15 @@ function App() {
         setItems={setItems}
       />
       <SearchItem search={search} setSearch={setSearch} />
-      <Content
-        items={items.filter(item => item.item.toLowerCase().includes(search.toLowerCase()))}
-        setItems={setItems}
-      />
+      <main>
+        {isLoading && <p>Loading items...</p>}
+        {fetchError && <p style={{ color: "red" }}>{`Error: ${fetchError}`}</p>}
+        {!fetchError && !isLoading && <Content
+          items={items.filter(item => item.item.toLowerCase().includes(search.toLowerCase()))}
+          setItems={setItems}
+        />}
+
+      </main>
       <Footer length={items.length} />
     </div>
   );
