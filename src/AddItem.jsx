@@ -1,5 +1,7 @@
 import React, { useRef, useState } from "react";
 import { FaPlus } from "react-icons/fa";
+import apiRequest from "./apiRequest";
+import { API_URL } from "./constants";
 
 const AddItem = (props) => {
   const inputRef = useRef(); // kinda like focus node in flutter
@@ -8,12 +10,23 @@ const AddItem = (props) => {
 
   const items = props.items;
 
-  const addItem = (item) => {
+  const addItem = async (item) => {
     const id = items.length ? items[items.length - 1].id + 1 : 1;
     const myNewItem = { id, checked: false, item };
 
     const listitems = [...items, myNewItem];
     props.setItems(listitems);
+
+    const postOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(myNewItem),
+    };
+
+    const result = await apiRequest(API_URL, postOptions);
+    if (result) props.setFetchError(result);
   };
 
   const handleSubmit = (event) => {

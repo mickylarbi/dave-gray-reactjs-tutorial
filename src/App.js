@@ -4,9 +4,9 @@ import Footer from './Footer';
 import { useEffect, useState } from 'react';
 import AddItem from './AddItem';
 import SearchItem from './SearchItem';
+import { API_URL } from './constants';
 
 function App() {
-  const API_URL = 'http://localhost:3500/items'
 
   const [items, setItems] = useState([]);
   const [search, setSearch] = useState("");
@@ -44,6 +44,7 @@ function App() {
       <AddItem
         items={items}
         setItems={setItems}
+        setFetchError={setFetchError}
       />
       <SearchItem search={search} setSearch={setSearch} />
       <main>
@@ -52,6 +53,7 @@ function App() {
         {!fetchError && !isLoading && <Content
           items={items.filter(item => item.item.toLowerCase().includes(search.toLowerCase()))}
           setItems={setItems}
+          setFetchError={setFetchError}
         />}
 
       </main>
