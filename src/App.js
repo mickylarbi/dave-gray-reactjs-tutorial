@@ -1,36 +1,33 @@
-import { useEffect, useState } from "react";
+import { Route, Switch } from "react-router-dom/cjs/react-router-dom";
+import About from "./About";
+import Footer from "./Footer";
+import Header from "./Header";
+import Home from "./Home";
+import Missing from "./Missing";
 import Nav from "./Nav";
-import Content from "./Content";
-import { API_URL } from "./constants";
+import NewPost from "./NewPost";
+import PostPage from "./PostPage";
 
 
 function App() {
-  const [selected, setSelected] = useState(0)
-  const [items, setItems] = useState([]);
-
-  const navItems = ['users', 'posts', 'comments'];
-
-
-  useEffect(() => {
-    const fetchItems = async () => {
-      const url = `${API_URL}/${navItems[selected]}`
-      const response = await fetch(url)
-      setItems(await response.json())
-    }
-
-    fetchItems()
-  }, [selected])
-
   return (
     <div className="App">
-      <Nav
-        navItems={navItems}
-        selected={selected}
-        setSelected={setSelected}
-      />
-      <Content
-        items={items}
-      />
+      <Header />
+      <Nav />
+      <Switch>
+        <Route exact path='/'>
+          <Home />
+        </Route>
+        <Route exact path='/post'>
+          <NewPost />
+        </Route>
+        <Route path='/post/:id'>
+          <PostPage />
+        </Route>
+        <Route path='/about' component={About} />
+        <Route path='*' component={Missing} />
+      </Switch>
+      <Footer />
     </div>
   );
 }
