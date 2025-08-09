@@ -2,11 +2,15 @@ const Content = ({ items }) => {
   console.log("items: ", items);
   return (
     <main>
-      <ul>
+      <table>
         {items.map((item) => (
-          <li key={item.id}>{JSON.stringify(item)}</li>
+          <tr>
+            {Object.keys(item).map((key) => (
+              <td>{JSON.stringify(item[key])}</td>
+            ))}
+          </tr>
         ))}
-      </ul>
+      </table>
     </main>
   );
 };
