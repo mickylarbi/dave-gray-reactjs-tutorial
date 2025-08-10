@@ -9,6 +9,8 @@ import { format } from "date-fns";
 import Layout from "./Layout";
 import api from './api/posts'
 import EditPost from "./EditPost";
+import useWindowSize from "./hooks/useWindowSize";
+import useAxiosFetch from "./hooks/useAxiosFetch";
 
 function App() {
   const [posts, setPosts] = useState([])
@@ -21,27 +23,18 @@ function App() {
 
   const navigate = useNavigate()
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const response = await api.get('/posts')
-        setPosts(response.data)
-      } catch (error) {
-        if (error.response) {
-          // Not in the 200 response range 
-          console.log(error.response.data);
-          console.log(error.response.status);
-          console.log(error.response.headers);
-        } else {
-          console.log(`Error: ${error.message}`);
-        }
-      }
-    }
+  const { width } = useWindowSize()
 
-    fetchPosts()
-  }, [])
+  const { data, fetchError, isLoading } = useAxiosFetch('http://localhost:3500/posts')
+
 
   useEffect(() => {
+    console.log('data:', data)
+    setPosts(data)
+  }, [data])
+
+  useEffect(() => {
+    console.log('posts', posts)
     const filteredResults = posts.filter(post =>
       post.body.toLowerCase().includes(search.toLowerCase() ?? '') ||
       post.title.toLowerCase().includes(search.toLowerCase() ?? '')
@@ -58,7 +51,7 @@ function App() {
     const newPost = { id, title: postTitle, body: postBody, datetime }
     try {
       const response = await api.post('/posts', newPost)
-      const allPosts = [...posts, response.data]
+      const allPosts = [...posts, response.data] 
       setPosts(allPosts)
       setPostTitle('')
       setPostBody('')
@@ -101,8 +94,8 @@ function App() {
   return (
     <div className="App">
       <Routes>
-        <Route path='/' element={<Layout search={search} setSearch={setSearch} />}>
-          <Route index element={<Home posts={searchResult || posts} />} />
+        <Route path='/' element={<Layout search={search} setSearch={setSearch} width={width} />}>
+          <Route index element={<Home posts={searchResult || posts} fetchError={fetchError} isLoading={isLoading} />} />
 
           <Route path="post">
             <Route index element={<NewPost
