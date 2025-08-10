@@ -1,7 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import { FaLaptop, FaMobileAlt, FaTabletAlt } from "react-icons/fa";
+import DataContext from "./context/DataContext";
+import useWindowSize from "./hooks/useWindowSize";
 
-const Header = ({ title, width }) => {
+const Header = ({ title }) => {
+  const { width } = useWindowSize();
+
   return (
     <header className="Header">
       <h1>{title}</h1>

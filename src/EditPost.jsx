@@ -1,14 +1,19 @@
-import React, { useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import DataContext from "./context/DataContext";
+import { format } from "date-fns";
+import api from "./api/posts";
 
-const EditPost = ({
-  posts,
-  handleEdit,
-  editBody,
-  setEditBody,
-  editTitle,
-  setEditTitle,
-}) => {
+const EditPost = () => {
+  const {
+    posts,
+
+    setPosts,
+    navigate,
+  } = useContext(DataContext);
+  const [editTitle, setEditTitle] = useState("");
+  const [editBody, setEditBody] = useState("");
+
   const { id } = useParams();
   const post = posts.find((post) => post.id.toString() === id);
 
@@ -18,7 +23,29 @@ const EditPost = ({
       setEditTitle(post.title);
     }
   }, [post, setEditTitle, setEditBody]);
-  
+
+  const handleEdit = async (id) => {
+    const datetime = format(new Date(), "MMMM dd, yyyy pp");
+    const editedPost = {
+      id,
+      title: editTitle,
+      body: editBody,
+      datetime,
+    };
+    try {
+      const response = await api.put(`/posts/${id}`, editedPost);
+      const allPosts = posts.map((post) =>
+        post.id === id ? response.data : post
+      );
+      setPosts(allPosts);
+      setEditTitle("");
+      setEditBody("");
+      navigate("/");
+    } catch (error) {
+      console.log(`Error: ${error.message}`);
+    }
+  };
+
   return (
     <main className="NewPost">
       {editTitle && (
